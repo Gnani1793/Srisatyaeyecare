@@ -22,7 +22,7 @@ export const patients = pgTable("patients", {
   leftEyePower: text("left_eye_power"),
   addPower: text("add_power"),
   diagnosis: text("diagnosis"),
-  createdAt: text("created_at").notNull().default("now()"),
+  createdAt: text("created_at").notNull(),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

@@ -81,6 +81,11 @@ export class MongoStorage implements IStorage {
       ...insertPatient,
       id: patientCount + 1,
       createdAt: new Date().toISOString(),
+      chiefComplaint: insertPatient.chiefComplaint || null,
+      rightEyePower: insertPatient.rightEyePower || null,
+      leftEyePower: insertPatient.leftEyePower || null,
+      addPower: insertPatient.addPower || null,
+      diagnosis: insertPatient.diagnosis || null,
     };
     await this.patients.insertOne(patient);
     return patient;
@@ -111,14 +116,13 @@ export class MongoStorage implements IStorage {
     if (criteria.diagnosis) {
       query.diagnosis = criteria.diagnosis;
     }
-    if (criteria.dateFrom) {
-      query.examDate = { $gte: criteria.dateFrom };
-    }
-    if (criteria.dateTo) {
-      if (query.examDate) {
+    if (criteria.dateFrom || criteria.dateTo) {
+      query.examDate = {};
+      if (criteria.dateFrom) {
+        query.examDate.$gte = criteria.dateFrom;
+      }
+      if (criteria.dateTo) {
         query.examDate.$lte = criteria.dateTo;
-      } else {
-        query.examDate = { $lte: criteria.dateTo };
       }
     }
 
