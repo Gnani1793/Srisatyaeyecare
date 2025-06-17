@@ -58,9 +58,9 @@ export default function PatientList() {
   });
 
   const onSearch = (data: SearchPatient) => {
-    // Filter out empty values
+    // Filter out empty values and "all" selections
     const criteria = Object.fromEntries(
-      Object.entries(data).filter(([_, value]) => value !== "" && value !== undefined)
+      Object.entries(data).filter(([_, value]) => value !== "" && value !== undefined && value !== "all")
     ) as SearchPatient;
     
     searchMutation.mutate(criteria);
@@ -150,7 +150,7 @@ export default function PatientList() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="">All Genders</SelectItem>
+                            <SelectItem value="all">All Genders</SelectItem>
                             <SelectItem value="Male">Male</SelectItem>
                             <SelectItem value="Female">Female</SelectItem>
                             <SelectItem value="Other">Other</SelectItem>
@@ -172,7 +172,7 @@ export default function PatientList() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="">All Diagnoses</SelectItem>
+                            <SelectItem value="all">All Diagnoses</SelectItem>
                             <SelectItem value="Myopia">Myopia</SelectItem>
                             <SelectItem value="Hyperopia">Hyperopia</SelectItem>
                             <SelectItem value="Astigmatism">Astigmatism</SelectItem>
