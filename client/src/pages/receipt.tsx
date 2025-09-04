@@ -76,7 +76,7 @@ export default function Receipt() {
               <h1 className="text-2xl font-bold">Sri Satya Eye Care and Opticals</h1>
               <p className="text-lg">Patient Examination Receipt</p>
               <p className="text-sm opacity-90">
-                Address: [Clinic Address] | Phone: [Clinic Phone] | Email: [Clinic Email]
+                Address:Hiramandlam ,near Rtc Bus Stand | Phone: +91 9573693655 | Email:srisatyaeyecare@gmail.com
               </p>
             </div>
           </CardHeader>
@@ -155,7 +155,7 @@ export default function Receipt() {
                 Thank you for choosing Sri Satya Eye Care and Opticals
               </p>
               <p className="text-sm text-gray-500">
-                For any queries, please contact us at [clinic phone] or [clinic email]
+                For any queries, please contact us at  +91 9573693655 or srisatyaeyecare@gmail.com
               </p>
             </div>
           </CardContent>
